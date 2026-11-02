@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Issues · Data quality{% endblock %}
+
+{% macro dropdown(name, label, values, current) %}
+    <label>
+        {{ label }}
+        {# Apply the filter as soon as a value is picked #}
+        <select name="{{ name }}" onchange="this.form.submit()">
+            <option value="">All</option>
+            {% for value in values %}
+                <option value="{{ value }}" {% if value == current %}selected{% endif %}>{{ value }}</option>
+            {% endfor %}
+        </select>
+    </label>
+{% endmacro %}
+
+{% block content %}
+    <h1>Issues</h1>
+
+    {% if state.results %}
+        <form method="get" action="{{ url_for('issues') }}" class="filters">
+            <label>
+                Ticket ID
+                <input type="text" name="ticketid" value="{{ filters.ticketid }}" placeholder="e.g. T-1017">
+            </label>
+            {{ dropdown('check_name', 'Check', options.check_name, filters.check_name) }}
+            {{ dropdown('system', 'System', options.system, filters.system) }}
+            {{ dropdown('severity', 'Severity', options.severity, filters.severity) }}
+            <button type="submit">Filter</button>
+            <a href="{{ url_for('issues') }}">Clear filters</a>
+        </form>
+
+        {% if shown %}
+            <p class="muted">Showing {{ shown }} of {{ total }} issues</p>
+            <div class="table-wrap">{{ issues_table | safe }}</div>
+        {% else %}
+            <p>No issues match these filters.</p>
+        {% endif %}
+    {% elif not state.errors %}
+        <p>The checks haven't run yet. Click <strong>Run checks</strong>.</p>
+    {% endif %}
+{% endblock %}

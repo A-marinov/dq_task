@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Home · Data quality{% endblock %}
+
+{% block content %}
+    <h1>Data cleansing</h1>
+
+    {% if state.files %}
+        <div class="files">
+            <p>Files loaded ({{ state.files_loaded_at.strftime('%Y-%m-%d %H:%M') }}):</p>
+            <ul>
+                {% for file_name, rows in state.files %}
+                    <li>[OK] {{ file_name }} ({{ rows }} rows)</li>
+                {% endfor %}
+            </ul>
+            {% if not state.results %}
+                <p>Click <strong>Run checks</strong> to run the data quality checks.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if state.results %}
+        <p class="muted">Last run: {{ state.ran_at.strftime('%Y-%m-%d %H:%M') }}</p>
+
+        <h2>Totals</h2>
+        <ul>
+            <li>Total tickets: {{ state.results.total_tickets }}</li>
+            <li>Total issues: {{ state.results.total_issues }}</li>
+            <li>Tickets with at least one issue: {{ state.results.tickets_with_issues }}</li>
+        </ul>
+
+        <h2>Summary</h2>
+        <div class="table-wrap">{{ summary_table | safe }}</div>
+
+        <h2>Downloads</h2>
+        <ul>
+            <li><a href="{{ url_for('download', name='dq_issues.csv') }}">dq_issues.csv</a></li>
+            <li><a href="{{ url_for('download', name='dq_summary.csv') }}">dq_summary.csv</a></li>
+        </ul>
+    {% endif %}
+
+    <section class="note">
+        <h2>About the data</h2>
+        <p>
+            The results come from the files in <code>data/</code>. To check your own exports, replace any of them
+            and click <strong>Run checks</strong>. If a file doesn't fit, a message tells you what to fix.
+        </p>
+        <ul>
+            <li><strong>File names:</strong> <code>tickets.csv</code>, <code>customers.csv</code>, <code>materials.csv</code>, <code>country_map.csv</code></li>
+            <li><strong>Format:</strong> CSV UTF-8 with commas (in Excel: <em>Save As → CSV UTF-8</em>)</li>
+            <li><strong>Columns:</strong> the ones listed below; order, extra columns and spelling (<code>PayerTo</code> or <code>Payer To</code>) don't matter</li>
+            <li><strong>Dates:</strong> <code>YYYY-MM-DD</code>; other formats count as missing</li>
+            <li><strong>IDs:</strong> <code>CustomerID</code>, <code>MaterialID</code> and <code>CountryCode4</code> must be filled in and unique</li>
+            <li><strong>Country codes:</strong> 4 digits (<code>0530</code>, not <code>530</code>); in Excel, format the column as Text</li>
+            <li><strong>Statuses:</strong> <code>Completed</code>, <code>Open</code> or <code>Finally Rejected</code> (or containing <code>(R)</code>); others are reported as <code>UNKNOWN_STATUS</code></li>
+            <li><strong>Net weight:</strong> required for material type <code>FG</code></li>
+        </ul>
+
+        <h3>Required columns</h3>
+        <ul>
+            {% for file_name, columns in required_columns.items() %}
+                <li><code>{{ file_name }}</code>: {{ columns | join(', ') }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

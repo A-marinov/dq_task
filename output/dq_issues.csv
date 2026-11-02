@@ -1,0 +1,20 @@
+TICKETID,CHECK_NAME,RESULT,SEVERITY,MESSAGE,SYSTEM
+T-1007,MISSING_CUSTOMER_ID,NOT_OK,HIGH,Customer ID is missing,MDG
+T-1017,MISSING_CUSTOMER_ID,NOT_OK,HIGH,Customer ID is missing,SFDC
+T-1008,MISSING_MATERIAL_ID,NOT_OK,HIGH,Material ID is missing,MDG
+T-1017,MISSING_MATERIAL_ID,NOT_OK,HIGH,Material ID is missing,SFDC
+T-1005,CUSTOMER_NOT_FOUND,NOT_OK,HIGH,Customer CU-XXX not found in customers table,MDG
+T-1014,CUSTOMER_NOT_FOUND,NOT_OK,HIGH,Customer CU-999 not found in customers table,MDG
+T-1016,MATERIAL_NOT_FOUND,NOT_OK,HIGH,Material 999999 not found in materials table,MDG
+T-1002,COUNTRY_NOT_MAPPED,NOT_OK,MEDIUM,Country code 0428 not mapped in country_map table,MDG
+T-1015,COUNTRY_NOT_MAPPED,NOT_OK,MEDIUM,Country code 0999 not mapped in country_map table,MDG
+T-1012,MISSING_COMPLETION_DATE,NOT_OK,HIGH,Completion date is missing for status Completed,MDG
+T-1004,COMPLETION_BEFORE_CREATED,NOT_OK,HIGH,Completion date is before created date,MDG
+T-1013,COMPLETION_BEFORE_CREATED,NOT_OK,HIGH,Completion date is before created date,MDG
+T-1011,UNKNOWN_STATUS,NOT_OK,MEDIUM,Unknown status In Progress,MDG
+T-1002,NET_WEIGHT_NOT_NUMERIC,NOT_OK,MEDIUM,Net weight abc is not numeric,MDG
+T-1007,NET_WEIGHT_NOT_NUMERIC,NOT_OK,MEDIUM,Net weight abc is not numeric,MDG
+T-1013,NET_WEIGHT_NOT_NUMERIC,NOT_OK,MEDIUM,Net weight abc is not numeric,MDG
+T-1004,NET_WEIGHT_MISSING,NOT_OK,MEDIUM,Net weight is missing for FG material 100004,MDG
+T-1012,NET_WEIGHT_MISSING,NOT_OK,MEDIUM,Net weight is missing for FG material 100004,MDG
+T-1018,NET_WEIGHT_MISSING,NOT_OK,MEDIUM,Net weight is missing for FG material 100004,MDG

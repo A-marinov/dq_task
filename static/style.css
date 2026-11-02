@@ -1,0 +1,248 @@
+/* Colours of the VS Code "Visual Studio Dark" theme (theme setting names in the comments) */
+:root {
+    --bg: #1e1e1e;             /* editor.background */
+    --bar: #252526;            /* sideBar.background */
+    --fg: #d4d4d4;             /* editor.foreground */
+    --dim: #989898;            /* descriptionForeground */
+    --border: #454545;         /* menu.border */
+    --input: #3c3c3c;          /* input.background */
+    --button: #0e639c;         /* button.background */
+    --button-hover: #1177bb;   /* button.hoverBackground */
+    --focus: #007fd4;          /* focusBorder */
+    --selection: #04395e;      /* list.activeSelectionBackground */
+    --hover: #2a2d2e;          /* list.hoverBackground */
+    --link: #3794ff;           /* textLink.foreground */
+    --heading: #569cd6;        /* Markdown headings */
+    --code: #d7ba7d;           /* textPreformat.foreground */
+    --warning: #cca700;        /* editorWarning.foreground */
+    --warning-bg: #352a05;     /* inputValidation.warningBackground */
+    --warning-border: #b89500; /* inputValidation.warningBorder */
+    --error: #f48771;          /* errorForeground */
+    --error-bg: #5a1d1d;       /* inputValidation.errorBackground */
+    --error-border: #be1100;   /* inputValidation.errorBorder */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fg);
+    background: var(--bg);
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
+}
+
+h1,
+h2,
+h3 {
+    margin: 24px 0 8px;
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--heading);
+}
+
+h1::before {
+    content: "$ ";
+}
+
+h2::before,
+h3::before {
+    content: "## ";
+}
+
+h1::before,
+h2::before,
+h3::before {
+    color: var(--dim);
+}
+
+a {
+    color: var(--link);
+}
+
+.muted {
+    color: var(--dim);
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px max(16px, calc((100% - 1100px) / 2 + 16px));
+    background: var(--bar);
+    border-bottom: 1px solid var(--border);
+}
+
+nav a {
+    margin-right: 16px;
+    color: var(--dim);
+    text-decoration: none;
+}
+
+nav a::before {
+    content: "[ ";
+}
+
+nav a::after {
+    content: " ]";
+}
+
+nav a:hover {
+    background: var(--hover);
+    color: var(--fg);
+}
+
+nav a.active {
+    background: var(--selection);
+    color: #ffffff;
+}
+
+/* Buttons and inputs */
+button,
+input,
+select {
+    font: inherit;
+    color: var(--fg);
+    background: var(--input);
+    border: 1px solid var(--input);
+    border-radius: 0;
+    padding: 4px 10px;
+}
+
+button {
+    color: #ffffff;
+    background: var(--button);
+    border-color: var(--button);
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--button-hover);
+    border-color: var(--button-hover);
+}
+
+button:focus-visible,
+input:focus,
+select:focus {
+    outline: 1px solid var(--focus);
+    outline-offset: -1px;
+}
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table.dataframe {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+}
+
+table.dataframe th,
+table.dataframe td {
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+table.dataframe thead th {
+    background: var(--bar);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+table.dataframe tbody tr:hover {
+    background: var(--hover);
+}
+
+/* Message boxes */
+.note,
+.warning,
+.error {
+    margin: 16px 0;
+    padding: 8px 14px;
+}
+
+.note {
+    margin-top: 32px;
+    background: var(--bar);
+    border: 1px solid var(--border);
+}
+
+.files p,
+.files ul {
+    margin: 4px 0;
+}
+
+.files ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.warning {
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+}
+
+.warning strong {
+    color: var(--warning);
+}
+
+.error {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+}
+
+.error strong {
+    color: var(--error);
+}
+
+.warning p,
+.error p {
+    margin: 0 0 6px;
+}
+
+.warning ul,
+.error ul {
+    margin: 0;
+}
+
+code {
+    font-family: inherit;
+    color: var(--code);
+}
+
+/* Filter form */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--dim);
+}
+
+.filters input,
+.filters select {
+    min-width: 160px;
+}

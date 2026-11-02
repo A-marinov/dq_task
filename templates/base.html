@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Data quality{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a>
+            <a href="{{ url_for('issues') }}" {% if request.endpoint == 'issues' %}class="active"{% endif %}>Issues</a>
+        </nav>
+        <form method="post" action="{{ url_for('run') }}">
+            <input type="hidden" name="back_to" value="{{ request.endpoint }}">
+            <button type="submit">Run checks</button>
+        </form>
+    </header>
+
+    <main>
+        {% if state.errors %}
+            {# Warning when older results are still shown, error when there are none #}
+            <div class="{{ 'warning' if state.results else 'error' }}">
+                <p>
+                    {% if state.results %}
+                        <strong>WARNING:</strong> Run failed at {{ state.failed_at.strftime('%H:%M') }}.
+                        Fix the issues below and click Run checks again.
+                        Showing results from the last successful run ({{ state.ran_at.strftime('%H:%M') }}).
+                    {% else %}
+                        <strong>ERROR:</strong> Failed at {{ state.failed_at.strftime('%Y-%m-%d %H:%M') }}.
+                        Fix the issues below and click Run checks.
+                    {% endif %}
+                </p>
+                <ul>
+                    {% for message in state.errors %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
